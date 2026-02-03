@@ -18,7 +18,7 @@
 
     /* 1. Header Banner (แถบสีแดงด้านบน) */
     .contact-header-banner {
-        background: linear-gradient(135deg, #b30000, #ff4d4d); /* ไล่สีแดง */
+        background: linear-gradient(135deg, #b30000, #ff4d4d);
         height: 280px;
         width: 100%;
         padding-top: 60px;
@@ -44,7 +44,7 @@
     /* 2. Floating Container (กล่องลอยตรงกลาง) */
     .main-wrapper {
         max-width: 1100px;
-        margin: -120px auto 50px; /* ดึงกล่องขึ้นไปทับ Header */
+        margin: -120px auto 50px;
         padding: 0 20px;
         position: relative;
         z-index: 10;
@@ -117,14 +117,21 @@
     }
 
     /* Map Styles */
+    .map-section {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #f0f0f0;
+    }
+
     .map-container {
         width: 100%;
-        height: 200px;
+        height: 250px; /* ปรับความสูงแผนที่ให้ดูเต็มตาขึ้น */
         border-radius: 10px;
         overflow: hidden;
         border: 1px solid #eee;
+        margin-top: 15px;
     }
-    
+
     .map-container iframe {
         width: 100%;
         height: 100%;
@@ -167,7 +174,7 @@
         font-size: 15px;
         background-color: #f9f9f9;
         transition: all 0.3s;
-        box-sizing: border-box; /* สำคัญเพื่อไม่ให้ input ล้น */
+        box-sizing: border-box;
     }
 
     .form-control:focus {
@@ -225,7 +232,7 @@
         font-size: 18px;
         transition: color 0.3s;
     }
-    
+
     .social-icons a:hover { color: #d90000; }
 
     /* Responsive */
@@ -248,10 +255,10 @@
 
 <div class="main-wrapper">
     <div class="contact-card-shadow">
-        
+
         <div class="left-info-section">
             <h3 class="section-title">Get In Touch</h3>
-            
+
             <ul class="info-list">
                 <li>
                     <div class="icon-circle"><i class="fas fa-map-marker-alt"></i></div>
@@ -264,7 +271,7 @@
                     <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
                     <div class="info-text">
                         <h4>เบอร์โทรศัพท์ (Call Us)</h4>
-                        <p>098-159-6636<br>093-939-5199</p>
+                        <p>098-159-6636<br>093-939-5199<br>065-518-3646</p>
                     </div>
                 </li>
                 <li>
@@ -276,8 +283,18 @@
                 </li>
             </ul>
 
-            <div class="map-container">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3874.123456789!2d100.5!3d13.85!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDUxJzAwLjAiTiAxMDDCsDMwJzAwLjAiRQ!5e0!3m2!1sth!2sth!4v1600000000000!5m2!1sth!2sth" allowfullscreen="" loading="lazy"></iframe>
+            <div class="map-section" data-aos="fade-up" data-aos-duration="1000">
+                <h3 class="section-title" style="font-size: 20px; border-bottom: none; margin-bottom: 10px;">สถานที่ตั้ง</h3>
+                <div class="map-container">
+                    <iframe
+                        src="https://maps.google.com/maps?q=222+%E0%B8%96%E0%B8%99%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%A1%E0%B8%A7%E0%B8%87%E0%B8%A8%E0%B9%8C%E0%B8%A7%E0%B8%B2%E0%B8%99+%E0%B8%95.%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%82%E0%B8%99+%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B8%99%E0%B8%97%E0%B8%B8%E0%B8%A3%E0%B8%B5+%E0%B8%88.%E0%B8%99%E0%B8%99%E0%B8%97%E0%B8%B8%E0%B8%A3%E0%B8%B5+11000&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        allowfullscreen=""
+                        loading="lazy">
+                    </iframe>
+                </div>
+                <p class="description" style="text-align: center; margin-top: 10px; font-size: 14px; color: #777;">
+                    <i class="fas fa-directions"></i> บริษัท ยู.โอเค จำกัด (งามวงศ์วาน)
+                </p>
             </div>
         </div>
 
@@ -314,7 +331,7 @@
                 <span style="font-size: 14px; color:#777;">Chat with us online</span>
             </div>
         </div>
-        
+
         <div class="support-card">
             <div class="support-icon"><i class="far fa-question-circle"></i></div>
             <div>
@@ -336,5 +353,4 @@
         </div>
     </div>
 </div>
-
 {% endblock %}

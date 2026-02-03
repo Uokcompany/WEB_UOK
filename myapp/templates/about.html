@@ -6,13 +6,13 @@
 {% block content %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
 <style>
     /* --- กำหนดฟอนต์หลัก --- */
     body {
-        font-family: 'Tinos', serif;
+        font-family: 'Prompt', sans-serif;
     }
 
     /* --- พื้นหลังและโครงสร้างหลัก --- */
@@ -20,7 +20,7 @@
         background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
         padding-bottom: 80px;
         overflow-x: hidden;
-        font-family: 'Tinos', serif;
+        font-family: 'Prompt', sans-serif; /* เปลี่ยนฟอนต์ */
     }
 
     .about-hero {
@@ -30,10 +30,10 @@
     }
 
     .about-hero h1 {
-        font-family: 'Chonburi', serif;
+        font-family: 'Prompt', sans-serif; /* เปลี่ยนฟอนต์ */
         font-size: 5rem; 
         color: #b30000;
-        font-weight: 400;
+        font-weight: 700; /* เพิ่มความหนาเพราะ Prompt ตัวบางกว่า Chonburi */
         margin-bottom: 20px;
         line-height: 1.1;
         text-shadow: 3px 3px 0px rgba(0,0,0,0.05);
@@ -41,7 +41,7 @@
 
     .about-hero p {
         font-size: 2rem;
-        font-weight: 700;
+        font-weight: 300; /* ปรับให้บางลงดูแพงขึ้น */
         color: #555;
         letter-spacing: 1px;
     }
@@ -53,17 +53,19 @@
         line-height: 2.2;
         font-size: 1.45rem;
         color: #333;
+        font-weight: 300; /* ใช้ตัวบางให้อ่านง่ายสไตล์ Modern */
     }
 
     .about-content h3 {
-        font-family: 'Chonburi', serif;
+        font-family: 'Prompt', sans-serif;
         font-size: 2.5rem;
         margin-bottom: 20px;
+        font-weight: 600;
     }
 
     .values-container {
         position: relative;
-        padding: 100px 0; /* ลด Padding บนล่างนิดหน่อย */
+        padding: 100px 0;
         background: url("{% static 'images/forest_bg.jpg' %}") no-repeat center center/cover;
         background-attachment: fixed;
     }
@@ -79,7 +81,7 @@
     .values-inner {
         position: relative;
         z-index: 2;
-        max-width: 1200px; /* ปรับความกว้างให้กระชับขึ้น */
+        max-width: 1200px;
         margin: 0 auto;
         padding: 0 40px;
     }
@@ -90,19 +92,19 @@
         color: #b30000;
         padding: 8px 30px;
         border-radius: 50px;
-        font-weight: 700;
+        font-weight: 600;
         font-size: 0.9rem;
         text-transform: uppercase;
         margin-bottom: 30px;
         box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        font-family: 'Tinos', serif;
+        font-family: 'Prompt', sans-serif;
         letter-spacing: 1px;
     }
 
     .values-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 25px; /* ลดช่องว่างระหว่างการ์ด */
+        gap: 25px;
     }
 
     .card-link {
@@ -118,7 +120,7 @@
         backdrop-filter: blur(15px);
         -webkit-backdrop-filter: blur(15px);
         border: 2px solid rgba(255, 255, 255, 0.4);
-        padding: 30px 20px; /* ลด Padding ภายในการ์ด */
+        padding: 30px 20px;
         border-radius: 18px;
         color: white;
         transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -145,7 +147,7 @@
     }
 
     .value-card .icon-circle {
-        width: 60px; /* ลดขนาดวงกลม (จาก 70px) */
+        width: 60px;
         height: 60px;
         background: white;
         color: #c90000;
@@ -154,11 +156,11 @@
         align-items: center;
         justify-content: center;
         margin: 0 auto 20px;
-        font-size: 1.8rem; /* ลดขนาดไอคอน */
-        font-weight: 800;
+        font-size: 1.8rem;
+        font-weight: 700;
         transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
         box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-        font-family: 'Tinos', serif;
+        font-family: 'Prompt', sans-serif;
     }
 
     .value-card.selected .icon-circle {
@@ -168,22 +170,21 @@
         box-shadow: 0 5px 20px rgb(255, 90, 90);
     }
 
-    /* --- [แก้ไข] ปรับลดขนาดตัวหนังสือในการ์ด --- */
     .value-card h3 {
-        font-family: 'Chonburi', serif;
-        font-size: 1.3rem; /* ลดจาก 1.6rem -> 1.3rem */
-        font-weight: 400;
+        font-family: 'Prompt', sans-serif;
+        font-size: 1.3rem;
+        font-weight: 600; /* ปรับให้หนาขึ้นให้อ่านง่าย */
         margin-bottom: 15px;
         line-height: 1.4;
         text-shadow: 0 1px 3px rgba(0,0,0,0.1);
     }
 
     .value-card p {
-        font-family: 'Tinos', serif;
-        font-size: 1rem; /* ลดจาก 1.15rem -> 1rem */
+        font-family: 'Prompt', sans-serif;
+        font-size: 1rem;
         line-height: 1.6;
         opacity: 0.95;
-        font-weight: 400;
+        font-weight: 300; /* ตัวเนื้อหาใช้แบบบาง */
     }
 
     @media (max-width: 768px) {
@@ -192,7 +193,6 @@
         .about-hero h1 { font-size: 3rem; }
         .about-hero p { font-size: 1.4rem; }
         
-        /* มือถือลดหัวข้อลงอีกนิด */
         .values-container h2 { font-size: 2rem !important; }
     }
 </style>
@@ -205,8 +205,8 @@
 
     <div class="about-content">
         <p data-aos="fade-up" data-aos-duration="1000">
-            <strong>เราคือผู้ให้บริการด้านการผลิตครบวงจร</strong> ทั้งในด้าน น้ำดื่มคุณภาพสูง ผลิตภัณฑ์สมุนไพรปลอดภัยตามมาตรฐาน และเครื่องสำอางที่ใส่ใจในทุกขั้นตอน... <br><br>
-            <span style="color: #dc3545; font-weight: bold; font-size: 1.8rem; display: block; margin-top: 10px;">"คุณภาพคือหัวใจของทุกสิ่งที่เราทำ"</span>
+            <strong style="font-weight: 600;">เราคือผู้ให้บริการด้านการผลิตครบวงจร</strong> ทั้งในด้าน น้ำดื่มคุณภาพสูง ผลิตภัณฑ์สมุนไพรปลอดภัยตามมาตรฐาน และเครื่องสำอางที่ใส่ใจในทุกขั้นตอน... <br><br>
+            <span style="color: #dc3545; font-weight: 600; font-size: 1.8rem; display: block; margin-top: 10px;">"คุณภาพคือหัวใจของทุกสิ่งที่เราทำ"</span>
         </p>
 
         <div data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="200" 
@@ -222,7 +222,7 @@
         <div class="values-inner">
             <div style="text-align: center;">
                 <span data-aos="fade-down" data-aos-duration="800" class="section-label-modern">Our Values</span>
-                <h2 data-aos="fade-up" data-aos-duration="1000" style="font-family: 'Chonburi', serif; color: white; font-size: 2.8rem; margin-bottom: 50px; font-weight: 400; text-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                <h2 data-aos="fade-up" data-aos-duration="1000" style="font-family: 'Prompt', sans-serif; color: white; font-size: 2.8rem; margin-bottom: 50px; font-weight: 600; text-shadow: 0 4px 10px rgba(0,0,0,0.2);">
                     บริษัท ยู.โอเค จำกัด
                 </h2>
             </div>
